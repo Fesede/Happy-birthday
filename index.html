@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="am">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&display=swap');
+
+        :root {
+            --gold: #c5a059;
+            --dark: #0a0a0a;
+            --ethio-green: #004d26;
+            --ethio-yellow: #d4af37;
+            --ethio-red: #8b0000;
+            --peach: #ffcba4;
+            --rose-gold: #b76e79;
+            --cream: #fffdd0;
+        }
+
+        body, html {
+            margin: 0; padding: 0; width: 100%; height: 100%;
+            background-color: var(--dark);
+            font-family: 'Playfair Display', serif;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* --- Page 1 & 2: The Luxury Envelope --- */
+        .envelope-wrapper {
+            position: relative;
+            width: 380px;
+            height: 500px;
+            z-index: 10;
+            transition: all 1.5s ease-in-out;
+        }
+
+        .card-outer {
+            position: absolute;
+            width: 100%; height: 100%;
+            background: linear-gradient(rgb(198, 66, 66) ,rgb(41, 41, 41));
+            border: 2px solid var(--gold);
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            cursor: pointer;
+            transition: transform 1.2s cubic-bezier(0.4, 0, 0.2, 1);
+            transform-origin: left;
+            box-shadow: 0 40px 80px rgba(0,0,0,0.9);
+            z-index: 5;
+        }
+
+        .tibeb-ribbon {
+            width: 100%; 
+            height: 35px;
+            background: linear-gradient(to right, var(--peach) 33%, var(--rose-gold) 33%, var(--rose-gold) 66%, var(--cream) 66%);
+            position: absolute; 
+            top: 30px;
+        }
+
+        .seal {
+            width: 90px; height: 90px;
+            background: radial-gradient(circle, #e6be7a, #c5a059);
+            /*border-radius: 80%;*/
+            display: flex; justify-content: center; align-items: center;
+            font-size: 45px; margin-bottom: 20px;
+            box-shadow: 0 0 30px rgba(197, 160, 89, 0.4);
+            border: 1px solid #fff;
+            margin-bottom: 1px;
+            height: 190PX;
+            width: 130px;
+        }
+
+        .card-inner {
+            position: absolute;
+            width: 100%; 
+            height: 100%;
+            background: linear-gradient(white, black);
+            padding: 40px; 
+            box-sizing: border-box;
+            display: flex; 
+            flex-direction: column;
+            justify-content: center; 
+            align-items: center;
+            text-align: center; color: #111;
+            z-index: 4;
+        }
+        .box{
+            font-family: Verdana, Geneva, Tahoma, sans-serif;
+            font-size: 12px;
+            margin-top: 0;
+            margin-left: 130px;
+            color: var(--ethio-red);
+            box-shadow: 2px 5px 0 black;
+        }
+
+        /* --- Page 3: The Final Reveal (Image Page) --- */
+        #final-page {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            background: url('https://live.staticflickr.com/5130/5289071308_8f8e7b919d_b.jpg') no-repeat center center;
+            background-size: cover;
+            display: none; /* Hidden at start */
+            z-index: 20;
+            justify-content: center; align-items: center;
+            animation: fadeIn 2s ease-in forwards;
+        }
+
+        .overlay {
+            position: absolute;
+            width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.6);
+        }
+
+        .final-content {
+            position: relative;
+            z-index: 21;
+            text-align: center;
+            color: white;
+        }
+
+        .final-content h1 {
+            font-size: 5rem;
+            color: var(--ethio-yellow);
+            margin: 0;
+            text-shadow: 0 0 20px rgba(0,0,0,0.8);
+        }
+
+        /* Logic classes */
+        .is-open .card-outer { transform: rotateY(-140deg); }
+        .hidden { opacity: 0; pointer-events: none; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .blink-text{
+            animation: blink 3s infinite;
+        }
+        @keyframes blink{
+            0% { color: #f00808; }
+            20% { color: #ffe203;  }
+            40% { color: #74fa06;  }
+            50% { color: #0ce088;  }
+            70% { color: #0ce0ce;  }
+            90% { color: #1a0ce0;  }
+            100% { color: #e315b3;  }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="envelope-wrapper" id="giftCard" onclick="handleCardClick()">
+        <div class="card-outer">
+            <div class="tibeb-ribbon"></div>
+            <div class="seal">
+                <img src="ayu.jpg" alt="logo" srcset="" width="128px" height="188px">
+            </div>
+            <h2 style="color: var(--gold); letter-spacing: 4px; margin-bottom: 10px; margin-top: 5px;">እንኳን ተወለድሽ</h2>
+            <h2 style="color: var(--ethio-yellow); letter-spacing: 4px; margin-top: 0px;">HAPPY BIRTHDAY</h2>
+            <p class="blink-text" style="color: #b76e79; font-size: 12px; margin-top: 20px;">CLICK TO HERE</p>
+            <div class="tibeb-ribbon" style="top: auto; bottom: 30px;"></div>
+        </div>
+
+        <div class="card-inner">
+            <h1 style="color: var(--ethio-red);">እንኳን ተወለድሽ</h1>
+            <p style="font-size: 28px; margin: 20px 0;">HAPPY BIRTHDAY</p>
+            <div style="width: 60px; height: 1px; background: #ddd; margin: 20px auto;"></div>
+            <p style="font-family: sans-serif; line-height: 1.6; color: #171616;">
+                እግዚአብሔር ዘመንሽን ሁሉ ይባርከው፣የልብሽን መሻት ሁሉ ይፈፅምልሽ፣መልካም ልደት ይሁንልሽ!!
+            </p>
+            <div class="box">
+                <b>From: Dereje Sebsibe</b>
+            </div>
+            <button class="blink-text" onclick="revealThirdPage(event)" style="margin-top: 30px; padding: 10px 20px; border: 1px solid var(--gold); background: none; cursor: pointer; font-family: inherit;">
+                CLICK TO OTHER
+            </button>
+        </div>
+    </div>
+
+    <div id="final-page">
+        <div class="overlay"></div>
+        <div class="final-content">
+            <img src="ayu.jpg" alt="" srcset="" style="width: 40%; height: 150px;">
+            <h1>መልካም ልደት!</h1>
+            <h2 style="letter-spacing: 10px;">ለአያንቱ ጥበቡ</h2>
+            <p style="margin-top: 20px; font-size: 1.2rem; max-width: 600px; font-family: sans-serif;">
+                መልካም ልደት ይሁንልሽ!!
+            </p>
+            <button onclick="location.reload()" style="margin-top: 40px; color: white; border: 1px solid white; background: none; padding: 10px 30px; cursor: pointer;">REPLAY</button>
+        </div>
+    </div>
+
+    <script>
+        function handleCardClick() {
+            document.getElementById('giftCard').classList.add('is-open');
+        }
+
+        function revealThirdPage(event) {
+            // Stop the event from re-triggering handleCardClick
+            event.stopPropagation();
+            
+            // Fade out the card
+            const card = document.getElementById('giftCard');
+            card.style.opacity = '0';
+            card.style.transform = 'scale(0.8)';
+            
+            // Show the image page
+            setTimeout(() => {
+                card.style.display = 'none';
+                const finalPage = document.getElementById('final-page');
+                finalPage.style.display = 'flex';
+                createSparkles();
+            }, 1000);
+        }
+
+        function createSparkles() {
+            for (let i = 0; i < 40; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.style.position = 'fixed';
+                sparkle.style.width = '2px';
+                sparkle.style.height = '2px';
+                sparkle.style.backgroundColor = 'white';
+                sparkle.style.left = Math.random() * 100 + 'vw';
+                sparkle.style.top = Math.random() * 100 + 'vh';
+                sparkle.style.borderRadius = '50%';
+                sparkle.style.boxShadow = '0 0 10px white';
+                sparkle.style.zIndex = '25';
+                sparkle.style.animation = `twinkle ${Math.random() * 3 + 2}s infinite`;
+                document.body.appendChild(sparkle);
+            }
+        }
+    </script>
+
+    <style>
+        @keyframes twinkle {
+            0%, 100% { opacity: 0; }
+            50% { opacity: 0.7; }
+        }
+    </style>
+
+</body>
+</html>
